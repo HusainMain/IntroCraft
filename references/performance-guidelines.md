@@ -11,15 +11,23 @@ Four ceilings. Write them down; do not adjust them to fit a mechanism you liked.
 
 ### Duration
 
-| Context | Motion | Total incl. hold |
-|---|---|---|
-| Transactional / search / paid | 0 | 0 |
-| Product, SaaS marketing | 0.9–1.4s | 1.4–2.0s |
-| Portfolio, agency, creative | 1.2–2.0s | 2.0–3.5s |
-| Brand campaign page | 1.5–2.5s | 2.5–4.0s |
+This skill builds one tier only. If the page does not qualify, the output is a refusal, not a
+shorter intro.
 
-Anything above 4s requires the owner's explicit decision, recorded in the analysis. Content must
-be present underneath from first paint regardless of duration.
+| Context | Verdict |
+|---|---|
+| Transactional, search, paid traffic | **Refuse.** The page needs its content; there is no intro here. |
+| Product / SaaS marketing, docs, apps | **Refuse.** At most a hero-internal settle, which is outside this skill. |
+| Portfolio, agency, creative | **Build: 3.0–5.5s total**, 2–4 beats. |
+| Brand campaign / launch page | **Build: 3.5–6.0s total**, 2–4 beats. |
+
+Inside the tier: motion resolves by ~70–75% of runtime; the hold is ≥25% of total and ≥0.8s.
+Content must be present underneath from first paint.
+
+A 3–6s overlay **will** push LCP by roughly its duration. That is the price of this tier, not a
+bug. The owner must accept it in words, the hero's network requests must not wait behind the
+sequence, and the delta must be measured and reported. If the owner has not accepted a multi-second
+delay, refuse.
 
 ### Bytes
 
@@ -107,9 +115,10 @@ Add to the analysis file:
 
 ```md
 ### Performance
-- Duration: 1.4s motion + 0.6s hold = 2.0s total
+- Duration: 3.4s motion + 1.2s hold = 4.6s total
+- Beats: 3 (0.8s / 1.4s / 1.2s)
 - Added bytes: 6.2KB (CSS 3.1KB, inline SVG 3.1KB)
-- LCP delta at 4× / Fast 3G: +410ms (intro 2.0s, overlay dismissed on interaction)
+- LCP delta at 4× / Fast 3G: +1.9s (hero renders underneath; overlay dismissed on interaction)
 - CLS during intro and seam: 0.00
 - Frames over 16.7ms on device floor: 1 (the flood's first frame)
 - Device floor tested: Pixel 4a, 4× CPU throttle

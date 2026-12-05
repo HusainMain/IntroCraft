@@ -18,7 +18,7 @@ Artifacts:
 2. Display type at 136px, weight 800, tracking −0.03em.
 3. Everything else is `#111` on `#F5F2EC`, no shadows, no gradients.
 4. The nav is a single line of 12px caps with 0.1em tracking.
-5. Showreel autoplays on the work grid but is paused on the index page.
+5. The nav also carries a second, smaller dot at its right edge.
 
 Claim test: falsifiable (a second accent colour would break it) · specific (the dot is a signature) ·
 animateable (a dot is the most animatable thing on the page) · restatable (yes).
@@ -29,13 +29,14 @@ animateable (a dot is the most animatable thing on the page) · restatable (yes)
 
 | Element | Category | Identity | Animatability | Cost | Seam | Notes |
 |---|---|---|---|---|---|---|
-| Vermilion dot | geometry | 5 | 5 | 0 | 5 | exists in nav and h1 |
+| Vermilion dot | geometry | 5 | 5 | 0 | 5 | exists in h1 and nav |
 | Display headline | type | 4 | 5 | 0 | 4 | |
 | Nav line | type | 2 | 3 | 0 | 3 | |
 | Showreel still | media | 3 | 2 | 320KB | 1 | not on index |
 
-**Eliminated:** showreel — 320KB, not present in the hero, seam 1. **Highest seam:** the dot, because
-it literally appears twice in the hero's first frame — at the end of the headline and in the nav.
+**Eliminated:** showreel — 320KB, not present in the hero, seam 1. **Highest seam:** the dot,
+because it literally appears twice in the hero's first frame — at the end of the headline and in
+the nav.
 
 ---
 
@@ -49,12 +50,18 @@ still feel like the same hand.
 
 ---
 
-## 4. Arrival context
+## 4. Arrival test
 
 Links sent directly to clients and studios; low volume; visitors arrive with intent and about 40
 seconds to spare.
 
-**Budget: 2.4s.** This is the archetype that can afford it.
+| Question | Answer |
+|---|---|
+| Traffic source | direct, shared links |
+| First vs repeat visit | mostly first |
+| Device mix | 60% desktop, 40% phone |
+| What must be understood within 2s | it is a portfolio, and it is taste-led |
+| Can this page afford 3–6s? | **build** |
 
 ---
 
@@ -75,7 +82,8 @@ Hero present at first paint · logo is text · nothing self-animating on the ind
 
 | Ceiling | Value |
 |---|---|
-| Duration | 1.6s motion + 0.8s hold = 2.4s |
+| Duration | 3.0s motion + 1.2s hold = 4.2s |
+| Beats | 3 |
 | Added bytes | 0 |
 | New dependencies | 0 |
 | Properties | transform, opacity |
@@ -107,42 +115,47 @@ dx = 196, dy = −370, scale = 0.364
 Measured at runtime with `getBoundingClientRect()`, not hard-coded — the nav dot is `1rem` and moves
 with the viewport.
 
-**Mobile fallback:** below 768px the nav hides the dot, so the travel target does not exist. On mobile
-the dot settles into the headline's period and stays; the seam is S1 instead. This is a real branch,
-not a fallback hack.
+**Mobile fallback:** below 768px the nav hides the dot, so the travel target does not exist. On
+mobile the dot settles into the headline's period and stays; the seam is S1 instead. This is a real
+branch, not a fallback hack.
 
 ---
 
-## 9. Mechanism
+## 9. Through-line and beat sheet
 
-**C20 · a carrier that survives into the mark**, opening on **C10** for the headline.
+**Through-line:** *The vermilion dot is the site's only ornament; the intro makes it the pen that
+writes the headline, then sends it to the nav where it already lives.*
 
-One carrier (the dot) performs both the reveal and the endpoint. The type is the second beat of the
-same move, not a second mechanism.
+**Carrier policy:** one dot survives the whole sequence. Its role changes — mark, pen, nav bullet —
+but it is the same element throughout.
 
-```
-0.00 – 0.20s   dot sits at the h1's period position, scale 0.4 → 1
-0.20 – 0.45s   dot travels left along the baseline, leaving the headline to type behind it
-0.20 – 0.95s   glyphs opacity in place, 18ms stagger, no travel
-0.95 – 1.30s   dot decelerates into the nav position, scale 1 → 0.364
-1.30 – 1.60s   nav line and remaining labels fade in
-1.60 – 2.40s   hold
-```
+| # | Clock | Intent (viewer learns) | Carrier | From → To | Link | Mechanism |
+|---|---|---|---|---|---|---|
+| B1 | 0.00–0.55 | the only ornament is a dot | dot | scale 0.4 → 1 at the left baseline | carry | C20 carrier |
+| B2 | 0.65–2.05 | the dot writes the headline | dot + glyphs | left margin → period; glyphs 0 → 1, 18ms stagger | carry | C20 + C11 |
+| B3 | 2.15–3.00 | the dot already lives in the nav | dot | h1 period → nav dot, scale 1 → 0.364 | match cut | S2 |
+| Hold | 3.00–4.20 | stillness | — | — | — | T01 |
 
-Claim fidelity 5 — the ornament is the animation. A dot that marks the work and then goes to work in
-the nav is the site's own joke.
-Seam 5 · Cost 5 · Distinctiveness 4.
+**Motion ends:** 3.0s · **Hold:** 1.2s · **Total:** 4.2s · **Hold share:** 28.6%
+
+**Filler tests**
+
+| # | Removal | One-clause intent | New information | Not replaceable by a pause | Not portable |
+|---|---|---|---|---|---|
+| B1 | dot has no origin | yes | the ornament | yes | yes |
+| B2 | no claim | yes | the headline is authored by the dot | yes | yes |
+| B3 | seam becomes a cut | yes | the dot is native to the nav | yes | yes |
+
+**Chosen because:** the dot-to-nav travel is specific to a site that uses a dot as punctuation. On a
+competitor without the motif it is a bouncing ball.
 
 **Rejected:**
 
 | Candidate | Why it lost |
 |---|---|
-| C02 primitive assembly | nothing to assemble; the identity has no mark |
 | C12 path-following arrival | the arc contradicts a site built on straight lines and 200ms lifts |
 | C08 outline trace | no line-based material anywhere |
-
-Substitution test: the dot-to-nav travel is specific to a site that uses a dot as punctuation. On a
-competitor without the motif it is a bouncing ball.
+| C02 primitive assembly | nothing to assemble; the identity has no mark |
 
 ---
 
@@ -153,20 +166,28 @@ fade on the headline and nav line. No travel, same endpoint.
 
 ---
 
+## 11. Replay policy
+
+Once per session via `sessionStorage`; skipped on hash anchors, back/forward, and internal
+navigation.
+
+---
+
 ## 12. Verification
 
 | Check | Result |
 |---|---|
 | Final frame matches landing state | pass |
+| Duration / beats / hold | 4.2s · 3 · 28.6% |
 | Seam discontinuity | none at desktop; mobile uses S1 branch |
 | CLS | 0.00 |
 | Frames > 16.7ms on iPhone 12 | 0 |
-| LCP delta | +0ms (h1 text is present; only opacity animates) |
+| LCP delta | +2.0s (headline completes at B2); accepted for a portfolio, reported |
 | Reduced motion | 180ms, same endpoint |
 | Interruptible | Esc / click / wheel / touch → dot jumps to nav |
-| 390×844 | S1 branch verified separately |
+| 390×844 | B3 dropped; dot settles into the period; 3.2s total |
 | Screen reader | hides split glyphs, reads headline and nav once |
-| Identity claim survives | yes — tested on three people who had not seen the site |
+| Blind-view through-line | 3/3 described "the dot writes and then goes to the nav" |
 
 **Note on the interrupt path:** interrupting must place the dot at its nav position *instantly*, not
 fade the overlay out. A fade on interrupt is a second animation on top of an escape.
@@ -175,6 +196,7 @@ fade the overlay out. A fade on interrupt is a second animation on top of an esc
 
 ## Why this example exists
 
-The site's strongest identity element was not a logo — it was a punctuation mark. Finding that,
-and noticing it already existed in the nav where the intro needed to end, is the whole method:
-inventory by seam, then choose the mechanism that has somewhere to land.
+The site's strongest identity element was not a logo — it was a punctuation mark. Finding that, and
+noticing it already existed in the nav where the sequence needed to end, is the whole method:
+inventory by seam, then build beats that hand the carrier onward. The sequence is three beats, not
+one move with a longer ease.

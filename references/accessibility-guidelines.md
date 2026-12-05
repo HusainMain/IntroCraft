@@ -47,7 +47,12 @@ The variant must satisfy three things:
 
 - **Same endpoint.** It lands on exactly the same final composition as the full animation.
 - **No travel.** No translate, scale, rotate, parallax, or large-area zoom.
-- **Shorter.** 150–250ms for the whole thing.
+- **Shorter.** For a sequence, show the payoff beat in its final state and fade it in over ≤200ms;
+  total ≤400ms. For a single reveal, 150–250ms for the whole thing.
+
+For a sequence, the reduced variant is **not the first beat**. It is the beat that states the
+through-line — the arrival of the mark, the inversion, the finished wordmark. The visitor gets the
+claim without the journey.
 
 Acceptable reduced variants for the catalog's mechanisms:
 

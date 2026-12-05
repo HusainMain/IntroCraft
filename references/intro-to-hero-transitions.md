@@ -72,7 +72,7 @@ Store this as `landing-state.json` in the working notes. The intro's last frame 
 
 | Pattern | Cost | Interruptible | Seam quality | Use when |
 |---|---|---|---|---|
-| **Hero-internal** — no overlay; hero elements animate in place | lowest | yes | best (nothing to hide) | default; any site with a tight budget or strong hero |
+| **Hero-internal** — no overlay; hero elements animate in place | lowest | yes | best (nothing to hide) | best when the hero is already the composition |
 | **Overlay above a rendered hero** — fixed layer over live DOM | medium (hero paints behind) | yes | good if the endpoint matches | the site needs a full-frame moment |
 | **Separate splash route** | low to build, high to live with | no | poor | almost never — see below |
 | **Canvas / WebGL takeover** | highest | no | worst | only when the site already ships a canvas pipeline |
@@ -191,6 +191,10 @@ These are the mechanisms by which "seamless" intros visibly break.
 ## 6. Checklist before implementation
 
 - [ ] `landing-state.json` recorded at both viewports
+- [ ] arrival test passed: the page can afford 3–6s
+- [ ] through-line written, and it implies at least two beats
+- [ ] beat sheet written: 2–4 beats, each with intent, carrier, from → to and link
+- [ ] filler tests run; no beat removable without losing the through-line
 - [ ] host pattern chosen, and the rejections written down
 - [ ] seam pattern named, with the carrier identified
 - [ ] the end state expressible in numbers (x, y, w, h, font-size, colour)

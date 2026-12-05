@@ -26,7 +26,7 @@
 | Falsifiable — could an artifact contradict it? | |
 | Specific — would it be false for the nearest competitor? | |
 | Animateable — does an artifact imply motion? | |
-| Restatable — can a viewer state it after 2s of intro? | |
+| Restatable — can a viewer state it after the intro? | |
 
 **Inferences made (with the artifact each came from, and confidence):**
 
@@ -66,14 +66,18 @@
 
 ---
 
-## 4. Arrival context
+## 4. Arrival test
 
 | Question | Answer |
 |---|---|
 | Traffic source | |
 | First vs repeat visit | |
 | Device mix | |
-| What must be understood within 2s | |
+| What must be understood by the first beat | |
+| Can this page afford 3–6s? | build / refuse |
+| If refuse, what is the honest recommendation? | |
+
+**Verdict and reason:**
 
 ---
 
@@ -98,7 +102,9 @@ Recorded in `landing-state.json`. Summarise the numbers that decide the seam.
 
 | Ceiling | Value | Why |
 |---|---|---|
-| Duration (motion + hold) | | |
+| Duration (motion + hold) | 3.0–6.0s total | |
+| Beats | 2–4 | |
+| Hold | ≥25% and ≥0.8s | |
 | Added bytes | ≤ | |
 | New dependencies | | |
 | Property classes allowed | | |
@@ -127,6 +133,8 @@ Recorded in `landing-state.json`. Summarise the numbers that decide the seam.
 
 **Carrier:**
 
+**The beat that performs the handoff:**
+
 **End state, in numbers:**
 
 ```
@@ -148,35 +156,47 @@ colour:
 
 ---
 
-## 9. Mechanism
+## 9. Through-line and beat sheet
 
-**Chosen:** (catalog id + name)
+**Through-line — one sentence, no "and then":**
 
-**Carrier / material:**
+> **The intro takes <material> from <start> to <hero state> by <transformation>.**
 
-**Shape:**
+**Carrier policy** (what survives across beats, and how):
 
-```
-0.00 – 0.00s   ...
-```
+| # | Clock | Intent (viewer learns) | Carrier | From → To | Link to next | Mechanism / ease |
+|---|---|---|---|---|---|---|
+| B1 | 0.00– | | | | carry / match cut / inversion / named blank | |
+| B2 | | | | | | |
+| B3 | | | | | | |
+| B4 | | | | | | |
+| Hold | | stillness | — | — | — | — |
 
-**Claim fidelity** __ / 5 · **Seam integrity** __ / 5 · **Cost realism** __ / 5 · **Distinctiveness** __ / 5
+**Motion ends at:** __ s · **Hold:** __ s · **Total:** __ s · **Hold share:** __%
+
+**Filler tests — every beat must pass all five**
+
+| # | Removal | One-clause intent | New information | Not replaceable by a pause | Not portable to a competitor |
+|---|---|---|---|---|---|
+| B1 | | | | | |
+| B2 | | | | | |
+| B3 | | | | | |
 
 **Chosen because:**
 
-**Rejected:**
+**Rejected beats / mechanisms:**
 
 | Candidate | Score | Why it lost |
 |---|---|---|
 | | | |
 
-**Substitution test** — would this work unchanged on the three nearest competitors? Y / N
+**Substitution test** — would this sequence work unchanged on the three nearest competitors? Y / N
 
 ---
 
 ## 10. Reduced motion
 
-**Variant in one sentence:**
+**Payoff beat shown in final state:**
 
 **Endpoint identical?** Y / N · **No travel?** Y / N · **Duration:** __ ms
 
@@ -195,16 +215,22 @@ colour:
 | Check | Result |
 |---|---|
 | Final frame matches landing state | |
+| Total duration 3–6s | |
+| Beat count 2–4 | |
+| Hold ≥25% and ≥0.8s | |
+| Every beat has a stated intent and link | |
+| No beat removable without losing the through-line | |
+| First frame carries identity within 200ms | |
 | Seam has no visible discontinuity | |
 | No CLS during intro or seam | |
 | Frames over 16.7ms on device floor | |
-| LCP delta measured | |
+| LCP delta measured and accepted | |
 | Reduced-motion path lands on same endpoint | |
 | Interruptible by Esc / click / wheel / touch | |
 | Screen reader reads hero immediately | |
-| 390×844 verified | |
+| 390×844 mobile cut verified | |
 | Desktop verified | |
-| Identity claim survives 2s of viewing | |
+| Blind-view through-line test (3 people) | |
 
 **LCP delta:** __ ms *(with intro vs without, 4× CPU, Fast 3G)*
 

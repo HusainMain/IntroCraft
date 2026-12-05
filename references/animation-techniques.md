@@ -14,8 +14,41 @@ agnostic on purpose: the mechanism decides the code, not the stack.
 | Needs sequencing, interruption, or JS-computed endpoints | **Web Animations API** (`element.animate`) | timeline control without a dependency |
 | Complex choreography, scroll-linked, or dozens of elements | **GSAP, only if already installed** | the one case where a library earns its bytes |
 
-Do not add a library for an intro. A 40KB dependency for a 1.4s animation is a bad trade on every
+Do not add a library for an intro. A 40KB dependency for a 4s sequence is a bad trade on every
 site that is not already paying for it.
+
+## 1b. Build the beat sheet into the timeline
+
+Do not chain one tween per beat with nested callbacks or `setTimeout` arithmetic. Encode the beat
+table as data, create every animation once, and let each animation's `delay` place it in its beat
+window.
+
+```js
+const at = (start, duration, frames, easing) => (el) =>
+  el.animate(frames, { duration, delay: start, easing, fill: 'both' });
+
+const slash = document.querySelector('[data-slash]');
+const glyphs = [...document.querySelectorAll('[data-glyph]')];
+const specimen = document.querySelector('[data-specimen]');
+const dot = document.querySelector('[data-dot]');
+
+const animations = [
+  at(0,     550, slashFrames,    'cubic-bezier(.2,.8,.2,1)')(slash),              // B1
+  ...glyphs.map((g, i) =>                                                       // B2
+    at(630 + i * 28, 520, glyphFrames, 'cubic-bezier(.4,0,.2,1)')(g)),
+  at(1990,  810, specimenFrames, 'cubic-bezier(.4,0,.2,1)')(specimen),            // B3
+  at(2880,  520, navFrames,      'cubic-bezier(.5,0,.2,1)')(dot),                 // B4
+];
+
+const cancelAll = () => animations.forEach(a => a.cancel());
+```
+
+- The gap between one beat's end and the next beat's start is the 80–150ms pause. Do not zero it.
+- Each beat receives its start state from the previous beat's **end state**, not from a reset.
+- One cancellation path for the whole sequence: on input, cancel every animation and apply the
+  final beat's end state.
+- If the site already ships GSAP, use one timeline with labels (`tl.addLabel('B2', 0.63)`) instead
+  of separate tweens; the beat table is still the source of truth.
 
 ## 2. Animate compositor properties only
 
@@ -160,8 +193,10 @@ addEventListener('touchstart', cancel, { once: true, passive: true });
 addEventListener('click', cancel, { once: true });
 ```
 
-Cancel means *jump to the endpoint*, not *fade out*. A fade-out on interrupt adds a second, slower
-transition on top of the one being escaped.
+Cancel means *jump to the endpoint*. A sequence may be interrupted mid-beat, so the endpoint must
+already be computable — never wait for the current beat to finish. If the overlay can be
+transformed into the endpoint, do that. If it must be removed, cap the removal at 80ms; a 300ms
+fade adds a second, slower transition on top of the one being escaped.
 
 ## 7. SSR and hydration
 
@@ -202,7 +237,7 @@ const skip = seen ||
 const fails = [];
 if (document.documentElement.scrollWidth > innerWidth + 1) fails.push('horizontal overflow');
 if (document.querySelector('[data-intro]')?.getBoundingClientRect().height > 0 &&
-    performance.now() > 1200) fails.push('intro still present after 1.2s');
+    performance.now() > 6200) fails.push('intro still present after 6s');
 if ([...document.querySelectorAll('h1 .g')].length &&
     !document.querySelector('h1 .sr-only')) fails.push('split text has no SR copy');
 fails.length ? console.error(fails) : console.log('ok');

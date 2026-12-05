@@ -6,6 +6,11 @@ the intro belongs to the site or could belong to any site.
 Inputs: identity claim, scored material inventory, measured landing state, budget envelope, host
 pattern. If any of the five is missing, selection is guesswork.
 
+In this skill, selection happens at two levels: first for the **sequence's shape** (the
+through-line and the beats that argue it), then **once per beat** for the mechanism that performs
+it. Read `beat-sequencing.md` before this file. A mechanism is never chosen for the intro as a
+whole; a four-second intro is not one mechanism played slowly.
+
 ## Procedure
 
 ### 1. Start from the seam, not from the animation
@@ -19,16 +24,20 @@ animate the hero's own elements in place. Do not build an overlay that has to di
 
 ### 2. Filter by budget before generating ideas
 
-Remove mechanisms whose cost exceeds the envelope. A 3s canvas projection is not a candidate on a
-1.2s budget with no existing canvas pipeline. Do this before ideation so the ideas are native to
-the constraint.
+Remove mechanisms whose cost exceeds the envelope — and remove arrival contexts that cannot afford
+the tier at all. A canvas projection is not a candidate on a site with no canvas pipeline, however
+long the budget. A paid-traffic landing page is not a candidate for this skill, however good the
+idea. Do this before ideation so the ideas are native to the constraint.
 
-### 3. Generate three candidates from three different families
+### 3. Shape the sequence first, then cast each beat
 
-One from assembly or transform, one from type or draw, one from scene or object. Three candidates
-from the same family is one candidate.
+Generate three **beat structures** from three different link patterns (carry-led, match-cut-led,
+inversion-led). Each structure must have 2–4 beats and a through-line. Pick the structure by the
+same four axes below. Then, for each beat, generate candidates from three different families —
+assembly or transform, type or draw, scene or object. Three candidates from the same family is one
+candidate.
 
-### 4. Score each candidate
+### 4. Score each beat's mechanism
 
 Four axes, 1–5. Do not average — the weakest axis usually decides.
 
@@ -44,9 +53,10 @@ use the right colours.
 
 ### 5. Choose, then state the losers
 
-Write the choice as: mechanism, carrier, material, shape with timings, seam, and **the two
-candidates rejected plus the reason each lost**. A choice without a stated loser is a template
-pick with extra steps.
+For the sequence, write: through-line, beat count, the link pattern, and the **beat that was cut**
+plus why. For each beat, write: intent, carrier, material, from → to, the link to the next beat,
+and the **two mechanisms rejected** plus why each lost. A choice without a stated loser is a
+template pick with extra steps.
 
 ---
 
@@ -110,45 +120,52 @@ sites. If it survives unchanged, it is generic — reject it, however good it lo
 
 ## Duration
 
-Set from the budget envelope, which was set from arrival context. Defaults:
+Set from the arrival test. This skill builds one tier; anything below it is a different job.
 
-| Context | Motion | Total incl. hold |
-|---|---|---|
-| Transactional, search, paid traffic | 0 | 0 |
-| Product / SaaS marketing | 0.9–1.4s | 1.4–2.0s |
-| Portfolio, agency, creative | 1.2–2.0s | 2.0–3.5s |
-| Brand-led campaign page | 1.5–2.5s | 2.5–4.0s |
+| Context | Verdict |
+|---|---|
+| Transactional, search, paid traffic | refuse |
+| Product / SaaS marketing, docs, apps | refuse |
+| Portfolio, agency, creative | 3.0–5.5s total, 2–4 beats |
+| Brand-led campaign / launch page | 3.5–6.0s total, 2–4 beats |
 
-Always interruptible, always once per session, never on a deep link.
+Motion resolves by ~70–75% of runtime; hold ≥25% and ≥0.8s. Always interruptible, always once per
+session, never on a deep link.
+
+If the sequence you designed is one beat, it is a reveal — say so and stop rather than padding it
+to reach the floor.
 
 ---
 
 ## Output
 
 ```md
-### Mechanism
-C05 · dot → ring → field
+### Through-line
+A single red slash is the foundry's whole mark; it becomes the alphabet, then goes back to work in
+the nav.
 
-### Carrier / material
-A single dot expanding to a ring, then opening; acts on the brand's circle primitive.
+### Beats
+B1 0.00–0.55  the mark is one stroke          slash → centre        carry
+B2 0.55–1.90  the stroke makes letters        slash → 8 glyphs      carry
+B3 1.90–2.80  it is a typeface, not a logo    name → name + "46"    carry
+B4 2.80–3.40  the intro becomes the page      centre → nav          S2, match cut
+Hold 3.40–4.60
 
-### Shape
-0.0–0.35s  dot scales 1 → 6, ease-out cubic
-0.35–0.75s ring stroke thins 12px → 0, opacity to 0.9
-0.75–1.10s ring scales past the viewport, becoming the hero field
-1.10–1.60s hold; hero type resolves in place (C13, 40ms stagger)
+### Per-beat mechanisms
+B1 C08 outline trace — the only mechanism that lets one stroke be the whole mark.
+B2 C10 per-glyph transform + C12 arrival — the slash's slices are the glyph offsets.
+B3 C11 type-on, 40ms stagger — the "46" is the specimen, not a second logo.
+B4 S2 shared element — the slash is already the nav's bullet.
 
 ### Seam
-The ring is the hero's background element at its final scale. The last frame of the intro and the
-first settled frame of the hero are the same composition.
+The slash's final rect equals the nav slash's measured rect. The last frame of B4 and the first
+settled frame of the hero are the same composition.
 
 ### Chosen because
-Claim: "software that clarifies complexity" — a single point resolving into an ordered field states
-that directly, and the circle is the site's only recurring primitive (7 occurrences).
+The through-line states the claim directly: one stroke can become every letter. Every beat is a
+clause of that sentence, and no beat survives if removed.
 
 ### Rejected
-**C02 primitive assembly** — the mark is not in the hero at intro scale, so the seam would require a
-cut. Seam 1.
-**C10 tracking collapse** — the hero headline is three words of body-sized text; there is no
-display typography to carry it. Claim fidelity 2.
+**C15 projection / flood** — no light source in the identity; the cone would be an invented asset.
+**C17 establish → rebuild** — adds a phase without new information; the slash already starts blank.
 ```

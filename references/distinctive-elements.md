@@ -59,7 +59,7 @@ the total, and the weakest axis is usually what decides.
 The 3-D logo with baked lighting is low; the flat 2D mark is high.
 
 **Cost** — bytes, main-thread work, dependency, asset count. Record as a number, not a vibe.
-A 12MB product video has high identity weight and disqualifying cost for a 1.6s budget.
+A 12MB product video has high identity weight and disqualifying cost for a 4s sequence.
 
 **Seam value** — can this element plausibly end up inside the hero?
 5 = it already exists in the hero, so it has somewhere to travel to. 1 = it must be discarded,

@@ -39,7 +39,7 @@ precise").
 
 **Eliminated:** product render — 480KB is the hero's LCP element and must not be delayed; animating
 it would put a decode in the seam. **Highest seam:** the wordmark, because it is literally the hero
-headline.
+headline; the rules are the second seam because they already frame it.
 
 ---
 
@@ -52,11 +52,17 @@ per gesture.
 
 ---
 
-## 4. Arrival context
+## 4. Arrival test
 
 Direct and editorial links; low volume; visitors arrive deliberately. Repeat visits common.
 
-**Budget:** 2.2s. Acceptable because the audience is self-selected and the page sells one object.
+| Question | Answer |
+|---|---|
+| Traffic source | direct, editorial links |
+| First vs repeat visit | mixed |
+| Device mix | 55% desktop, 45% phone |
+| What must be understood within 2s | one object, one price, one standard |
+| Can this page afford 3–6s? | **build** |
 
 ---
 
@@ -77,7 +83,8 @@ Hero present at first paint · logo is SVG · nothing self-animating.
 
 | Ceiling | Value |
 |---|---|
-| Duration | 1.5s motion + 0.7s hold = 2.2s |
+| Duration | 3.4s motion + 1.2s hold = 4.6s |
+| Beats | 3 |
 | Added bytes | 0 (inline SVG + 1.1KB CSS) |
 | New dependencies | 0 |
 | Properties | transform, opacity |
@@ -97,42 +104,64 @@ provide. Splash — the page is linked from editorial.
 
 ## 8. Seam
 
-**S1 · type persistence.** The h1 is the same node from first paint. Only tracking and opacity
-animate.
+**S1 · type persistence.** The h1 is the same node from first paint. Only per-glyph transforms and
+opacity animate; the glyphs are laid out at final tracking from the start, so the line never
+reflows.
 
 End state is the measured state above — nothing to reconcile.
 
 ---
 
-## 9. Mechanism
+## 9. Through-line and beat sheet
 
-**C10 · tracking collapse**, restricted to a 0.9em → 0.045em tracking move with per-glyph
-transforms, then **T01 · hold**.
+**Through-line:** *A precision instrument is a set of measurements resolving into a name.*
 
-```
-0.00 – 0.15s   field settles from #17171A to #0B0B0C (opacity on a fixed layer)
-0.15 – 0.95s   glyphs translate from ±76px to 0, 40ms stagger, cubic-bezier(.4,0,.2,1)
-0.55 – 1.15s   hairline rules scaleX 0 → 1, transform-origin left
-1.15 – 1.50s   mono labels fade in, 30ms stagger
-1.50 – 2.20s   hold; CTA and product render are already present underneath
-```
+**Carrier policy:** the hairline rule frames every beat; the wordmark is the material of B2 and
+survives into the hero. B1→B2 is a match cut (the rules land, then the wordmark resolves inside
+that frame); B2→B3 is a carry (the labels attach to the wordmark's baseline).
 
-Claim fidelity 5 — wide-set serif collapsing into tight tracking *is* "quiet and precise".
-Seam 5 · Cost 5 · Distinctiveness 3 (tracking collapse is common; the mono-label stagger is what
-makes it specific).
+| # | Clock | Intent (viewer learns) | Carrier | From → To | Link | Mechanism |
+|---|---|---|---|---|---|---|
+| B1 | 0.00–0.80 | the page is a measurement grid | rules | scaleX 0 → 1, origin left | match cut | reasoned: rule draw |
+| B2 | 0.90–2.30 | the name is the instrument | wordmark | glyphs ±76px → 0, 40ms stagger | carry | C10 tracking collapse |
+| B3 | 2.40–3.40 | the specimen is complete | labels + rule | opacity 0 → 1, 30ms stagger; underline scaleX 0 → 1 | carry | C11 + rule draw |
+| Hold | 3.40–4.60 | stillness | — | — | — | T01 |
 
-**Rejected:** C08 outline trace on the product render — the render is a raster, no contour, and it
-would delay LCP. C02 assembly — there is no multi-part mark.
+**Motion ends:** 3.4s · **Hold:** 1.2s · **Total:** 4.6s · **Hold share:** 26.1%
 
-Substitution test: would it work on a perfume site? Partly, which is why the mono labels are load-
-bearing — they are the part that could not be moved.
+**Filler tests**
+
+| # | Removal | One-clause intent | New information | Not replaceable by a pause | Not portable |
+|---|---|---|---|---|---|
+| B1 | no frame for the name | yes | the measurement grid | yes | yes |
+| B2 | no product name | yes | the instrument | yes | yes — the rule frame is part of the beat |
+| B3 | no specification | yes | calibre and size | yes | yes |
+
+**Chosen because:** wide-set serif collapsing into tight tracking *is* "quiet and precise", and the
+rules turn the move into a measurement rather than a logo animation. The mono labels are
+load-bearing: they are the part that could not be moved to a perfume site.
+
+**Rejected:**
+
+| Candidate | Why it lost |
+|---|---|
+| C16 inversion | the site refuses colour events; the field is already the brand |
+| C02 primitive assembly | there is no multi-part mark |
+| C15 projection / flood | the product is a raster; the cone would invent an asset and delay LCP |
+| C17 establish → rebuild | adds a phase without new information |
 
 ---
 
 ## 10. Reduced motion
 
-The wordmark is present at final tracking; 200ms opacity 0 → 1 on the whole lockup, rules appear
-static. No travel, same endpoint.
+The wordmark is present at final tracking; rules and labels are static; 200ms opacity 0 → 1 on the
+whole lockup. No travel, same endpoint.
+
+---
+
+## 11. Replay policy
+
+Once per session; skipped on hash anchors, deep links, back/forward, and internal navigation.
 
 ---
 
@@ -141,13 +170,23 @@ static. No travel, same endpoint.
 | Check | Result |
 |---|---|
 | Final frame matches landing state | pass — glyph positions identical |
+| Duration / beats / hold | 4.6s · 3 · 26.1% |
 | Seam discontinuity | none |
 | CLS | 0.00 |
 | Frames > 16.7ms on SE | 0 |
-| LCP delta | +0ms (no overlay; h1 is LCP and paints immediately) |
+| LCP delta | +0ms — no overlay; h1 is LCP and paints immediately |
 | Reduced motion | same endpoint, 200ms |
-| Interruptible | Esc / click / wheel |
-| 390×844 | tracking scaled to 0.03em via clamp; measured again |
+| Interruptible | Esc / click / wheel → endpoint |
+| 390×844 | B1 dropped; 2 beats; 3.8s; re-measured |
+| Blind-view through-line | 3/3 described "the measurements resolve into the name" |
 
 **Note:** the product render is 480KB and is the heaviest element. It is preloaded and decoded before
 the hold ends, so the reveal never exposes an empty frame.
+
+---
+
+## Why this example exists
+
+A quiet brand does not get a smaller intro; it gets a **more precise** one. Three beats — grid,
+name, specimen — each doing one job, with a hold long enough to read as confidence. The sequence is
+4.6s because the material earns it, not because a duration target said so.

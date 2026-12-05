@@ -15,6 +15,10 @@ lives outside this skill, in the research workspace. **Confidence** is one of:
 
 Costs assume DOM/CSS/SVG. "Cheap" means transform and opacity on fewer than ten elements.
 
+**Durations in this file are per beat, not per intro.** This skill builds a 3–6s sequence of 2–4
+beats; a 0.6s mechanism is one clause of the entrance, not the whole thing. See
+`beat-sequencing.md` for how beats combine.
+
 ---
 
 ## Reading an entry
@@ -202,8 +206,8 @@ crossfading, or SVG feGaussianBlur only during the move, then remove the filter.
 **Carrier:** a persistent object emitting a cone of light; text is carried inside the cone; the
 cone then floods the frame into the next composition.
 **Material:** an identity object plus the hero type. **Shape:** multi-beat, 3–5s, ends on a hold.
-**Evidence:** prodip `DdhJZB3qcV7` — the only reference in the corpus that behaves like an
-intro rather than a sting.
+**Evidence:** prodip `DdhJZB3qcV7` — the corpus's clearest example of the 3–6s, multi-beat tier this
+skill targets.
 **Cost:** high — requires a mask or canvas for the cone, plus careful type placement. The flood
 itself is cheap (a scaling gradient or a clip-path).
 **Suits:** brands with a physical or product object; explainers; anything with a "reveal"
@@ -291,5 +295,6 @@ Design these from the constraints, and mark them `reasoned` in the analysis:
 - **Mark, then wordmark, then hold** is the dominant structure — roughly 11 of 13 references.
   Treat it as a default shape, not a law.
 - **Monochrome field plus one accent** appears in nearly every reference. Colour does one job.
-- **Durations cluster at 5–10s** for standalone stings. That is a *reel* duration, not a website
-  duration. Do not import it. The website budget is set in `performance-guidelines.md`.
+- **Durations cluster at 5–10s** for standalone stings. The website version keeps the beat
+  structure and trims the reel hold: 3–6s total, with ≥25% hold, per `performance-guidelines.md`.
+  A 9s hold is a reel convention, not a website one.
