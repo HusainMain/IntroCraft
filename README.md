@@ -72,10 +72,15 @@ It is filled before any code is written. If a field cannot be filled, that step 
 ## Install
 
 ```bash
-git clone https://github.com/HusainMain/IntroCraft.git
+# Claude Code
+git clone https://github.com/HusainMain/IntroCraft.git ~/.claude/skills/introcraft
+
+# OpenCode
+git clone https://github.com/HusainMain/IntroCraft.git ~/.config/opencode/skills/introcraft
 ```
 
-Copy the folder into your agent's skills directory:
+Or clone it anywhere and copy `SKILL.md`, `references/`, `scripts/`, `examples/` and
+`assets/templates/` into your agent's skills directory:
 
 | Agent | Path |
 |---|---|
