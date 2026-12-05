@@ -67,7 +67,7 @@ tension the site actually holds.
 
 ## F. Emotional identity
 
-What the visitor should feel in the first second: trust, excitement, curiosity, exclusivity,
+What the visitor should feel in the first moments: trust, excitement, curiosity, exclusivity,
 confidence, calm, inspiration, energy.
 
 Record the target emotion and the mechanism producing it (scale, white space, saturation, speed

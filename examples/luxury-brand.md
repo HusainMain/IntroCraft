@@ -52,17 +52,16 @@ per gesture.
 
 ---
 
-## 4. Arrival test
+## 4. Contextual evaluation
 
 Direct and editorial links; low volume; visitors arrive deliberately. Repeat visits common.
 
-| Question | Answer |
+| Factor | Assessment |
 |---|---|
-| Traffic source | direct, editorial links |
-| First vs repeat visit | mixed |
-| Device mix | 55% desktop, 45% phone |
-| What must be understood within 2s | one object, one price, one standard |
-| Can this page afford 3–6s? | **build** |
+| Page purpose | Brand campaign / single-product launch — visual experience is the product |
+| Visitor intent | Explore a visual experience, evaluate craftsmanship |
+| Business/usability impact | Strengthens brand perception; no critical task interrupted |
+| **Recommendation** | **Full introduction** — the entrance communicates the brand's precision |
 
 ---
 
@@ -83,8 +82,8 @@ Hero present at first paint · logo is SVG · nothing self-animating.
 
 | Ceiling | Value |
 |---|---|
-| Duration | 3.4s motion + 1.2s hold = 4.6s |
-| Beats | 3 |
+| Duration | 3.4s motion + 1.2s hold = 4.6s (serves the three-beat concept) |
+| Beats | 3 (each advances the through-line) |
 | Added bytes | 0 (inline SVG + 1.1KB CSS) |
 | New dependencies | 0 |
 | Properties | transform, opacity |

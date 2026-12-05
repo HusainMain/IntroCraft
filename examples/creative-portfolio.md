@@ -50,18 +50,17 @@ still feel like the same hand.
 
 ---
 
-## 4. Arrival test
+## 4. Contextual evaluation
 
 Links sent directly to clients and studios; low volume; visitors arrive with intent and about 40
 seconds to spare.
 
-| Question | Answer |
+| Factor | Assessment |
 |---|---|
-| Traffic source | direct, shared links |
-| First vs repeat visit | mostly first |
-| Device mix | 60% desktop, 40% phone |
-| What must be understood within 2s | it is a portfolio, and it is taste-led |
-| Can this page afford 3–6s? | **build** |
+| Page purpose | Portfolio — visual experience is the product |
+| Visitor intent | Explore a visual experience, evaluate taste |
+| Business/usability impact | Strengthens brand recognition; no critical task interrupted |
+| **Recommendation** | **Full introduction** — the entrance is part of the portfolio experience |
 
 ---
 
@@ -82,8 +81,8 @@ Hero present at first paint · logo is text · nothing self-animating on the ind
 
 | Ceiling | Value |
 |---|---|
-| Duration | 3.0s motion + 1.2s hold = 4.2s |
-| Beats | 3 |
+| Duration | 3.0s motion + 1.2s hold = 4.2s (serves the three-beat concept) |
+| Beats | 3 (each advances the through-line) |
 | Added bytes | 0 |
 | New dependencies | 0 |
 | Properties | transform, opacity |

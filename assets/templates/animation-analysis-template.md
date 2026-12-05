@@ -66,18 +66,16 @@
 
 ---
 
-## 4. Arrival test
+## 4. Contextual evaluation
 
 | Question | Answer |
 |---|---|
-| Traffic source | |
-| First vs repeat visit | |
-| Device mix | |
-| What must be understood by the first beat | |
-| Can this page afford 3–6s? | build / refuse |
-| If refuse, what is the honest recommendation? | |
+| Page purpose (marketing, product, portfolio, dashboard, transactional, docs, utility) | |
+| Visitor intent (explore, immediate info, complete task, campaign, repeat) | |
+| Business/usability impact — brand recognition? product presentation? delay content? interrupt journey? friction vs value? | |
+| **Recommendation** (full intro / subtle intro / hero-integrated / none) | |
 
-**Verdict and reason:**
+**Reasoning:**
 
 ---
 
@@ -102,8 +100,8 @@ Recorded in `landing-state.json`. Summarise the numbers that decide the seam.
 
 | Ceiling | Value | Why |
 |---|---|---|
-| Duration (motion + hold) | 3.0–6.0s total | |
-| Beats | 2–4 | |
+| Duration (motion + hold) | preferred 3.0–6.0s total; shorter/longer with justification | |
+| Beats | serves the concept (typically 1–4) | |
 | Hold | ≥25% and ≥0.8s | |
 | Added bytes | ≤ | |
 | New dependencies | | |
@@ -172,6 +170,8 @@ colour:
 | B4 | | | | | | |
 | Hold | | stillness | — | — | — | — |
 
+*(Add or remove beat rows as the concept requires. A single beat is acceptable when it achieves the result.)*
+
 **Motion ends at:** __ s · **Hold:** __ s · **Total:** __ s · **Hold share:** __%
 
 **Filler tests — every beat must pass all five**
@@ -181,6 +181,8 @@ colour:
 | B1 | | | | | |
 | B2 | | | | | |
 | B3 | | | | | |
+
+*(Add or remove rows to match beat count.)*
 
 **Chosen because:**
 
@@ -196,7 +198,7 @@ colour:
 
 ## 10. Reduced motion
 
-**Payoff beat shown in final state:**
+**Final visual state presented immediately (which beat, in its final state):**
 
 **Endpoint identical?** Y / N · **No travel?** Y / N · **Duration:** __ ms
 
@@ -215,9 +217,7 @@ colour:
 | Check | Result |
 |---|---|
 | Final frame matches landing state | |
-| Total duration 3–6s | |
-| Beat count 2–4 | |
-| Hold ≥25% and ≥0.8s | |
+| Duration serves concept (preferred 3–6s, hold ≥25% and ≥0.8s) | |
 | Every beat has a stated intent and link | |
 | No beat removable without losing the through-line | |
 | First frame carries identity within 200ms | |
@@ -243,5 +243,6 @@ colour:
 - Files touched:
 - Existing tokens consumed:
 - Assets reused:
-- Anything added (must be zero new assets):
+- Generated implementation elements added (inline SVG, CSS shapes, masks, clip paths, DOM elements):
+- External assets added (must be justified, avoid when possible):
 - Known compromises:

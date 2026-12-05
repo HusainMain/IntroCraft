@@ -4,8 +4,10 @@
 
 **A website intro that could only belong to this website.**
 
-A skill for AI coding agents that designs and builds a **3–6 second, multi-beat entrance** from the
-site's own visual identity — never a stock template — and verifies the handoff into the hero.
+A skill for AI coding agents that designs and builds an intro sequence from the site's own visual
+identity — never a stock template — and verifies the handoff into the hero. The skill evaluates
+whether an introduction serves the page and will recommend no intro when one would not improve the
+experience.
 
 </div>
 
@@ -42,16 +44,18 @@ single clause after seeing it once.
 
 | Requirement | Value |
 |---|---|
-| Duration | **3–6 s total** |
-| Beats | **2–4**, each with a stated intent |
+| Duration | **Preferred: 3–6 s total** (shorter/longer when justified by the concept) |
+| Beats | **2–4 typical** (a single beat is acceptable when it achieves the result) |
 | Hold | **≥25%** of runtime and at least 0.8 s |
 | Structure | each beat's end state is the next beat's start state |
 | Endpoint | the hero's measured state, in numbers |
-| Material | the site's existing type, tokens, mark, geometry |
-| Added dependencies or assets | **zero** |
+| Material | primarily the site's existing type, tokens, mark, geometry; generated implementation elements (inline SVG, CSS shapes, masks, clip paths, DOM elements) allowed when they serve the choreography |
+| Added dependencies | **zero** |
+| Added external assets | **avoid** — use existing assets first; generated elements preferred over new files |
 
 A single move stretched to four seconds is still a reveal. A slideshow of unrelated effects is
-still a slideshow. Both are refused.
+still a slideshow. Both are refused. A single well-designed beat is acceptable when it achieves
+the intended result.
 
 ## What it does
 
@@ -63,13 +67,13 @@ the last thing decided, not the first.
 | **0 · Inspect** | stack, motion libraries, design tokens, assets, any existing entrance |
 | **1 · Identity claim** | one sentence plus 3–5 artifacts that prove it |
 | **2 · Material inventory** | what can actually move, ranked — not a choice yet |
-| **3 · Arrival test** | can this page afford 3–6 s, or should the skill refuse? |
+| **3 · Contextual evaluation** | full / subtle / hero-integrated / none, with reasoning |
 | **4 · Landing state** | the hero's real geometry measured from the DOM, in numbers |
-| **5 · Host + seam** | overlay / hero-internal / canvas, and the beat that lands the handoff |
+| **5 · Host + seam** | overlay / hero-internal / canvas, with trade-off rationale |
 | **6 · Through-line** | one sentence the whole sequence argues, with no "and then" |
-| **7 · Beat sheet** | 2–4 beats: intent, carrier, from → to, causal link, mechanism |
+| **7 · Beat sheet** | beats with intent, carrier, from → to, causal link, mechanism (count serves concept) |
 | **8 · Build** | code in the existing project, existing dependencies only |
-| **9 · Reduced motion** | the payoff beat in its final state, same endpoint |
+| **9 · Reduced motion** | final visual state immediately, no travel, same endpoint |
 | **10 · Verify** | frames at fixed viewports, CLS, bytes, interruption, screen readers |
 
 The output contract is
@@ -78,35 +82,50 @@ It is filled before any code is written. If a field cannot be filled, that step 
 
 ## The rules it enforces
 
-- **One through-line, 2–4 causal beats, one hold.** Every beat advances the sentence. A reset
-  between beats is a slideshow.
+- **One through-line, beats that serve it, one hold.** Every beat advances the sentence. A single
+  beat is acceptable when it achieves the result.
+- **Beats must be causal.** Each beat's end state is the next beat's start state, a deliberate
+  inversion, or a named blank. A reset between beats is a slideshow.
 - **No filler beats.** Five tests: removal, one-clause intent, new information, not replaceable by
   a pause, not portable to a competitor.
 - **The endpoint is measured, not imagined.** The last beat's final frame is the hero's real state,
   read from the DOM — never "close enough".
-- **No new dependencies, no new assets.** If the intro needs a file or a library the site does not
-  already have, the idea is wrong.
+- **No new dependencies, no new external assets.** Generated implementation elements (inline SVG,
+  CSS shapes, masks, clip paths, DOM elements) are allowed when they serve the choreography.
 - **Never block content.** The hero renders underneath from the first paint. The intro covers it;
   it does not gate it.
 - **Once per session.** Never on a hash anchor, back/forward navigation, hidden tab, or internal
   route change.
 - **Interruptible at any moment** — scroll, click, key or tap — and the interrupt lands on the
   endpoint, not on a fade.
-- **Reduced motion keeps the claim.** The payoff beat in its final state, travel removed.
-- **Mobile is a different cut.** Drop a middle beat; never compress every beat proportionally.
-- **3–6 s only.** Below three seconds or fewer than two beats is a reveal, and this skill refuses
-  to call it one.
+- **Reduced motion keeps the claim.** Final visual state immediately, travel removed, same endpoint.
+- **Mobile is a different cut.** Drop a middle beat or adjust the sequence; never compress every
+  beat proportionally.
+- **Duration serves the concept.** Preferred 3–6 s. Shorter when the concept communicates
+  effectively; longer with explicit justification.
 
-## When it refuses
+## When it refuses — contextual evaluation
 
-This is not a loader skill. It will decline:
+This is not a loader skill. It does not reject based on category alone. Instead, it evaluates:
 
-- transactional pages, search landings, paid traffic, product listings, docs, and app screens;
-- any page whose argument is speed or immediacy;
-- any site with no distinctive material to sustain two beats without inventing assets.
+**Page purpose** — marketing, product presentation, portfolio, dashboard, transactional,
+documentation, utility interface.
 
-A 1.4 s type-on is a different job. Building it under this name produces exactly the result this
-skill exists to avoid: a tasteful blink that reads as a loader.
+**Visitor intent** — exploring a visual experience, needing immediate information, completing a
+task, arriving from a campaign, repeat visit.
+
+**Impact** — could an intro strengthen brand recognition? Improve product presentation? Would it
+delay important content? Interrupt a user journey? Create more friction than value?
+
+**Recommendation** — the agent selects one:
+1. **Full introduction** — complete animation when the experience justifies it.
+2. **Subtle introduction** — restrained and short.
+3. **Hero-integrated animation** — within the hero, no blocking overlay.
+4. **No introduction** — preserve immediate access when an intro would be counterproductive.
+
+The agent must explain its reasoning. Do not force an introduction because the skill was invoked.
+Do not reject a suitable marketing page because its website belongs to a traditionally
+utility-focused category.
 
 ## Install
 
@@ -180,28 +199,30 @@ argument, not the numbers.
 
 Every build is checked against the same contract, not just rendered:
 
-- 3–6 s total, 2–4 beats, hold ≥25% of runtime
+- duration serves the concept (preferred 3–6 s, hold ≥25% of runtime)
 - the final frame matches the measured landing state
 - **CLS 0** during the intro and the seam
-- zero new dependencies, zero new assets
+- zero new dependencies, no new external assets
 - interruptible by Esc, wheel, scroll, pointer, touch and key
-- reduced motion lands on the identical endpoint
+- reduced motion: final visual state immediately, same endpoint
 - the first frame carries identity within 200 ms
 - the mobile cut is verified separately at 390×844
 - three people who have not seen the site can restate the through-line
 
-The demo above is the target level for this tier: a portfolio entrance built from the site's own
-type and colour.
+The demo above is the target level: a portfolio entrance built from the site's own type and
+colour.
 
 ## Design notes
 
-- **No new material.** The intro is assembled from the site's existing tokens, type, curves and
-  marks. HTML, CSS and SVG in the demo.
+- **Existing assets first, generated elements when needed.** The intro is assembled from the
+  site's existing tokens, type, curves and marks. Inline SVG, CSS shapes, masks, clip paths and
+  DOM elements are implementation tools, not "new assets" — use them when they serve the
+  choreography.
 - **The hero is the set, not the prize.** It is painted underneath from the first commit; the
   intro is a cover that lifts, so nothing waits on a loader.
 - **The seam is designed before the motion.** The last beat's final frame is chosen first; the
   sequence is built backwards from it.
-- **Beats, not eases.** Duration alone does not make an intro feel expensive. Two to four events
-  with their own craft and a pause between them do.
+- **Beats, not eases.** Duration alone does not make an intro feel expensive. Events with their
+  own craft and pauses between them do.
 - **State the loser.** Every beat names the mechanism it beat and the beat that was cut. A choice
   with no stated loser is indistinguishable from a template pick.

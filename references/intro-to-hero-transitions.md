@@ -191,14 +191,14 @@ These are the mechanisms by which "seamless" intros visibly break.
 ## 6. Checklist before implementation
 
 - [ ] `landing-state.json` recorded at both viewports
-- [ ] arrival test passed: the page can afford 3–6s
-- [ ] through-line written, and it implies at least two beats
-- [ ] beat sheet written: 2–4 beats, each with intent, carrier, from → to and link
+- [ ] contextual evaluation completed with recommendation and reasoning
+- [ ] through-line written, and it implies at least one identity-bearing event
+- [ ] beat sheet written: beats with intent, carrier, from → to and link (count serves concept)
 - [ ] filler tests run; no beat removable without losing the through-line
-- [ ] host pattern chosen, and the rejections written down
+- [ ] host pattern chosen with trade-off rationale (overlay vs hero-integrated vs canvas)
 - [ ] seam pattern named, with the carrier identified
 - [ ] the end state expressible in numbers (x, y, w, h, font-size, colour)
-- [ ] the reduced-motion variant described in one sentence
+- [ ] the reduced-motion variant described: final state immediately, no travel
 - [ ] font and media readiness plan stated
 - [ ] SSR / hydration behaviour stated
 - [ ] replay policy stated

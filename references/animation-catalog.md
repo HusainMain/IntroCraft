@@ -15,9 +15,9 @@ lives outside this skill, in the research workspace. **Confidence** is one of:
 
 Costs assume DOM/CSS/SVG. "Cheap" means transform and opacity on fewer than ten elements.
 
-**Durations in this file are per beat, not per intro.** This skill builds a 3–6s sequence of 2–4
-beats; a 0.6s mechanism is one clause of the entrance, not the whole thing. See
-`beat-sequencing.md` for how beats combine.
+**Durations in this file are per beat, not per intro.** This skill builds a sequence typically
+3–6s with 2–4 beats (but duration and beat count serve the concept); a 0.6s mechanism is one
+clause of the entrance, not the whole thing. See `beat-sequencing.md` for how beats combine.
 
 ---
 
@@ -296,5 +296,5 @@ Design these from the constraints, and mark them `reasoned` in the analysis:
   Treat it as a default shape, not a law.
 - **Monochrome field plus one accent** appears in nearly every reference. Colour does one job.
 - **Durations cluster at 5–10s** for standalone stings. The website version keeps the beat
-  structure and trims the reel hold: 3–6s total, with ≥25% hold, per `performance-guidelines.md`.
-  A 9s hold is a reel convention, not a website one.
+  structure and trims the reel hold: typically 3–6s total with ≥25% hold, per
+  `performance-guidelines.md`. A 9s hold is a reel convention, not a website one.

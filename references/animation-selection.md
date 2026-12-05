@@ -4,7 +4,7 @@ The bridge between the inventory and the mechanism. This is the decision that de
 the intro belongs to the site or could belong to any site.
 
 Inputs: identity claim, scored material inventory, measured landing state, budget envelope, host
-pattern. If any of the five is missing, selection is guesswork.
+pattern, **contextual evaluation**. If any is missing, selection is guesswork.
 
 In this skill, selection happens at two levels: first for the **sequence's shape** (the
 through-line and the beats that argue it), then **once per beat** for the mechanism that performs
@@ -32,10 +32,10 @@ idea. Do this before ideation so the ideas are native to the constraint.
 ### 3. Shape the sequence first, then cast each beat
 
 Generate three **beat structures** from three different link patterns (carry-led, match-cut-led,
-inversion-led). Each structure must have 2–4 beats and a through-line. Pick the structure by the
-same four axes below. Then, for each beat, generate candidates from three different families —
-assembly or transform, type or draw, scene or object. Three candidates from the same family is one
-candidate.
+inversion-led). Each structure must have a through-line; beat count serves the concept (typically
+2–4, a single beat is acceptable when justified). Pick the structure by the same four axes below.
+Then, for each beat, generate candidates from three different families — assembly or transform,
+type or draw, scene or object. Three candidates from the same family is one candidate.
 
 ### 4. Score each beat's mechanism
 
@@ -120,20 +120,16 @@ sites. If it survives unchanged, it is generic — reject it, however good it lo
 
 ## Duration
 
-Set from the arrival test. This skill builds one tier; anything below it is a different job.
+Set from the contextual evaluation and budget envelope. The preferred range is 3–6s total with
+2–4 beats. Motion resolves by ~70–75% of runtime; hold ≥25% and ≥0.8s. Always interruptible,
+always once per session, never on a deep link.
 
-| Context | Verdict |
-|---|---|
-| Transactional, search, paid traffic | refuse |
-| Product / SaaS marketing, docs, apps | refuse |
-| Portfolio, agency, creative | 3.0–5.5s total, 2–4 beats |
-| Brand-led campaign / launch page | 3.5–6.0s total, 2–4 beats |
+Shorter is acceptable when the concept communicates effectively (e.g., a 2.5s identity
+transformation). Longer requires explicit justification. A single beat is acceptable when it
+achieves the result — do not pad to reach a minimum count.
 
-Motion resolves by ~70–75% of runtime; hold ≥25% and ≥0.8s. Always interruptible, always once per
-session, never on a deep link.
-
-If the sequence you designed is one beat, it is a reveal — say so and stop rather than padding it
-to reach the floor.
+If the sequence you designed is one beat and it is a generic reveal (fade-up, type-on without
+identity), say so and stop rather than padding it.
 
 ---
 

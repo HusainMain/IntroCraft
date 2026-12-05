@@ -1,30 +1,30 @@
 # Beat Sequencing
 
-This skill builds one thing: a **3–6 second intro made of two to four causal beats**.
+This skill builds one thing: **an intro sequence of causal beats** — typically 3–6 seconds and
+2–4 beats, but duration and beat count serve the concept, not the other way around.
 
-The unit is the beat, not the mechanism. A single move — however well eased — is a reveal, and a
-reveal is out of scope. So is a slideshow of unrelated effects. What makes an intro feel
-reference-level is not duration; it is **events that build on each other**, each with its own
-craft, ending in the hero.
+The unit is the beat, not the mechanism. A single move — however well eased — is a reveal. A
+slideshow of unrelated effects is a slideshow. What makes an intro feel reference-level is not
+duration; it is **events that build on each other**, each with its own craft, ending in the hero.
 
 ---
 
-## 1. When this applies — and when to refuse
+## 1. When this applies — contextual evaluation
 
-This skill is for pages where the entrance is part of the product: portfolios, agency sites,
-launch pages, campaign pages, brand sites. The visitor arrived deliberately and can spend four
-seconds.
+This skill is for pages where an entrance can serve the experience: marketing pages, product
+presentations, portfolios, launch pages, campaign pages, brand sites. The visitor arrived with
+intent that can accommodate an introduction.
 
-**Refuse** — and say so — when any of these is true:
+**Refuse** — and say so — when the evaluation shows an intro would not improve the experience:
 
-- transactional page, search landing, paid traffic, product listing, docs, or an app screen;
-- the page's argument is speed or immediacy;
-- the owner has not accepted a 3–6s delay in words;
-- the site has no distinctive material to sustain two beats without inventing assets.
+- the page's argument is speed or immediacy (checkout, dashboard, search results);
+- the visitor needs immediate access to content or functionality;
+- the site has no distinctive material to sustain the concept without inventing external assets;
+- an introduction would create more friction than value.
 
-There is no "short version" of this skill. A 1.4s version is a different job, and building it
-under this name produces exactly the result this skill exists to avoid: a tasteful blink that
-reads as a loader.
+A single well-designed beat is acceptable when it achieves the intended result. There is no
+"short version" penalty — a 2.5s logo transformation that communicates the brand is valid. A
+1.4s type-on that only mimics a loader is not.
 
 ---
 
@@ -50,10 +50,12 @@ Tests:
 |---|---|
 | One sentence | Can you say it without "and then"? |
 | Falsifiable | Would a competing site need a different sentence? |
-| Beat-bearing | Does it imply at least two distinct events? |
+| Event-bearing | Does it imply at least one distinct event? (Two+ is typical; one is acceptable when justified) |
 | Endpoint | Does its final clause name the hero's real state? |
 
-If the sentence describes one event, stop. That is a reveal, not this skill.
+If the sentence describes one event and that event is a generic reveal (fade-up, type-on without
+identity), stop — that is a loader, not this skill. A single identity-bearing event (e.g., a logo
+transforming into the nav mark) is valid.
 
 ---
 
@@ -92,8 +94,8 @@ Hold 3.40–4.60
 
 Rules for the sheet:
 
-- **2–4 beats.** Below two, it is a reveal. Above four, the viewer stops counting and starts
-  waiting.
+- **Beat count serves the concept.** Typically 2–4. A single beat is acceptable when it achieves
+  the result. Above four, the viewer stops counting and starts waiting.
 - **Every beat has an intent.** No intent, no beat.
 - **Every beat names its link** to the next: carry, match cut, inversion, or named blank.
 - **Every beat names its mechanism** from the catalog, or marks it `reasoned`.
@@ -183,9 +185,8 @@ A 4.6s desktop sequence on a 390px screen is a different experience, not a scale
   pauses are what make the beats legible.
 - Re-measure the landing state at 390×844. The seam target moves; hard-coded desktop coordinates
   do not.
-- If the mobile cut falls below two beats or three seconds, do not ship it as a compressed
-  sequence: find a second beat that survives the viewport, or ship no mobile intro and let the hero
-  stand.
+- If the mobile cut falls to a single beat that is a generic reveal, ship no mobile intro and let
+  the hero stand. A single identity-bearing beat on mobile is acceptable.
 
 ---
 
@@ -195,9 +196,10 @@ A 4.6s desktop sequence on a 390px screen is a different experience, not a scale
 mid-beat, so the overlay may be removed with an opacity settle of at most 80ms; never a 300ms
 fade, and never a replay. The endpoint is exact.
 
-**Reduced motion** — collapse to the **payoff beat**: the one that states the through-line, in its
-final state, plus a ≤200ms opacity fade. Same endpoint, no travel, no stagger. Do not show a blank
-frame and do not show the first beat only; a reduced-motion visitor still gets the claim.
+**Reduced motion** — present the **final visual state immediately**. For a sequence, this is the
+payoff beat in its final state (the one that states the through-line), with a ≤200ms opacity fade.
+Same endpoint, no travel, no stagger. Do not show a blank frame; a reduced-motion visitor still
+gets the claim.
 
 ---
 

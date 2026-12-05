@@ -10,12 +10,12 @@ agnostic on purpose: the mechanism decides the code, not the stack.
 | Situation | Use | Why |
 |---|---|---|
 | Site already ships a motion library | **that library** | consistency with existing easing; no new dependency |
-| ≤ 3 animated elements, single beat | **CSS** `@keyframes` + `animation` | declarative, no JS on the main thread |
+| ≤ 3 animated elements, simple animation | **CSS** `@keyframes` + `animation` | declarative, no JS on the main thread |
 | Needs sequencing, interruption, or JS-computed endpoints | **Web Animations API** (`element.animate`) | timeline control without a dependency |
 | Complex choreography, scroll-linked, or dozens of elements | **GSAP, only if already installed** | the one case where a library earns its bytes |
 
-Do not add a library for an intro. A 40KB dependency for a 4s sequence is a bad trade on every
-site that is not already paying for it.
+Do not add a library for an intro. A 40KB dependency for a multi-beat sequence is a bad trade on
+every site that is not already paying for it.
 
 ## 1b. Build the beat sheet into the timeline
 
@@ -237,7 +237,7 @@ const skip = seen ||
 const fails = [];
 if (document.documentElement.scrollWidth > innerWidth + 1) fails.push('horizontal overflow');
 if (document.querySelector('[data-intro]')?.getBoundingClientRect().height > 0 &&
-    performance.now() > 6200) fails.push('intro still present after 6s');
+    performance.now() > 6200) fails.push('intro still present after 6s (adjust threshold for actual duration)');
 if ([...document.querySelectorAll('h1 .g')].length &&
     !document.querySelector('h1 .sr-only')) fails.push('split text has no SR copy');
 fails.length ? console.error(fails) : console.log('ok');
