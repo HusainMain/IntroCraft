@@ -9,10 +9,11 @@ visual identity — never a stock template — and verifies the handoff into the
 
 </div>
 
-![The bridge intro on IdeaBridge: a dashed cyan S-curve carries one pulse into the orb, then the hero floods in](assets/demo/desktop.gif)
+![The portfolio intro: a navy preloader types "Husain Bardanwala", then a curtain lifts into the cream hero](assets/demo/desktop.gif)
 
-*Built with IntroCraft for **IdeaBridge**: the site's own dashed bridge and orb become the
-transition. One curve, one pulse, one carrier, no added assets.*
+*Demo: the intro on **Husain Bardanwala's portfolio** — a navy preloader types the name, then a
+horizontal curtain lifts into the cream hero. The site's own type, colour and photograph do the
+work; no generic loader.*
 
 ---
 
@@ -133,9 +134,9 @@ assets/
 The examples are illustrative: invented sites, realistic reasoning. Use them for the shape of
 the argument, not the numbers.
 
-## Verification
+## Case study
 
-The demo at the top was built on a real project and checked, not just rendered:
+The skill was developed against a real product build, **IdeaBridge**, and verified end to end:
 
 - the pulse lands on the live orb's measured centre at **1366×768** and **390×844**
 - **CLS 0** on every path — intro, skip, reduced motion, both viewports
@@ -145,10 +146,10 @@ The demo at the top was built on a real project and checked, not just rendered:
 - Esc, wheel, scroll, pointer, touch and key interrupt it immediately
 - the overlay is `aria-hidden`; the hero is exposed to screen readers from first paint
 
-<img src="assets/demo/mobile.gif" width="280" alt="The same intro at 390 by 844: the bridge compresses to a short horizontal span above the orb" />
+<img src="assets/demo/mobile.gif" width="280" alt="The same intro at 390 by 844: the label stacks, the name wraps to two lines, and the curtain lifts into the hero" />
 
-*At 390×844 the bridge compresses rather than rotating: the site's gesture is horizontal, and
-the orb already sits low on the screen.*
+*At 390×844 the label stacks and the name wraps to two lines; the curtain still lifts into the
+hero.*
 
 ## Design notes
 
