@@ -11,9 +11,9 @@ site's own visual identity — never a stock template — and verifies the hando
 
 ![The portfolio intro: a navy preloader types "Husain Bardanwala", then a curtain lifts into the cream hero](assets/demo/desktop.gif)
 
-*Demo: the 4.8 s intro on **Husain Bardanwala's portfolio** — a navy preloader types the name, a
-horizontal curtain lifts into the cream hero. Two beats, built from the site's own type and colour,
-no added assets.*
+*Demo: a 4.8 s cut of the intro on **Husain Bardanwala's portfolio** — a navy preloader types the
+name, a horizontal curtain lifts into the cream hero. Two beats, built from the site's own type and
+colour, no added assets.*
 
 <img src="assets/demo/mobile.gif" width="280" alt="The same intro at 390 by 844: the label stacks, the name wraps to two lines, and the curtain lifts into the hero" />
 
@@ -190,7 +190,8 @@ Every build is checked against the same contract, not just rendered:
 - the mobile cut is verified separately at 390×844
 - three people who have not seen the site can restate the through-line
 
-The demo above is the target level for this tier: a 4.8 s portfolio entrance.
+The demo above is the target level for this tier: a portfolio entrance built from the site's own
+type and colour.
 
 ## Design notes
 
